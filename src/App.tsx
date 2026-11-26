@@ -579,79 +579,100 @@ const handleFormSubmit = async (e: React.FormEvent) => {
         <section className="relative bg-white rounded-3xl p-6 md:p-10 border border-slate-150 shadow-sm overflow-hidden" id="hero_section">
           <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50 rounded-full filter blur-3xl -z-10 opacity-70"></div>
           
-          <div className="space-y-6">
-            {/* Top Badges */}
-            <div className="flex flex-wrap items-center gap-2.5" id="hero_badges">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <CheckCircle className="w-4 h-4 text-emerald-600" />
-                מאושר גפ"ן (מספר 64342) • מסלול ירוק
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                <Award className="w-4 h-4 text-indigo-600" />
-                חדשנות ויזמות פדגוגית
-              </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-6">
+              {/* Top Badges */}
+              <div className="flex flex-wrap items-center gap-2.5" id="hero_badges">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <CheckCircle className="w-4 h-4 text-emerald-600" />
+                  מאושר גפ"ן (מספר 64342) • מסלול ירוק
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                  <Award className="w-4 h-4 text-indigo-600" />
+                  חדשנות ויזמות פדגוגית
+                </span>
+              </div>
+
+              {/* Headline */}
+              <div className="flex flex-col-reverse md:flex-row md:items-center justify-between gap-6" id="hero_title_group">
+                <div className="space-y-3 max-w-2xl">
+                  <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
+                    בינה מלאכותית שהופכת <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600">
+                      לכלי עבודה פדגוגי בידי המורים
+                    </span>
+                  </h2>
+                  <p className="text-lg text-slate-600 leading-relaxed font-medium">
+                    במקום הרצאות תיאורטיות – מטמיעים בצוות כלי עבודה אמיתיים שחוסכים שעות עבודה שבועיות, פותרים עומסים ומייצרים תוצרים מותאמים אישית לבית הספר.
+                  </p>
+                </div>
+
+                {/* Logo / Badge */}
+                <div className="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 bg-slate-50 p-3 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-center" id="hero_logo">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full filter drop-shadow-sm">
+                    <defs>
+                      <linearGradient id="hero-logo-grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#1a73e8" />
+                        <stop offset="60%" stopColor="#7d2ae8" />
+                        <stop offset="100%" stopColor="#00c4cc" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M17 11C11.48 11 7 15.48 7 21C7 23.87 8.2 26.45 10.14 28.28L9.04 33.78C8.9 34.43 9.57 34.98 10.19 34.69L15.77 32.1C16.17 32.16 16.58 32.2 17 32.2C22.52 32.2 27 27.72 27 22.2C27 16.68 22.52 11 17 11Z" fill="url(#hero-logo-grad2)" opacity="0.8"/>
+                    <path d="M31 15C25.48 15 21 19.48 21 25C21 25.42 21.03 25.83 21.1 26.23L18.51 31.81C18.22 32.43 18.77 33.1 19.42 32.96L24.92 31.86C26.75 33.8 29.33 35 32.2 35C37.72 35 42.2 30.52 42.2 25C42.2 19.48 37.72 15 31 15Z" fill="url(#hero-logo-grad2)"/>
+                    <path d="M29 21L30.1 23.9L33 25L30.1 26.1L29 29L27.9 26.1L25 25L27.9 23.9L29 21Z" fill="#ffffff"/>
+                  </svg>
+                </div>
+              </div>
+
+              {/* Quick Points & CTA */}
+              <div className="pt-4 border-t border-slate-100 flex flex-col gap-5">
+                <div className="flex flex-wrap gap-4 text-sm font-semibold text-slate-700">
+                  <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> חיסכון של שעות עבודה שבועיות</span>
+                  <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> פיתוח משותף של כלים וסוכנים עם הצוות</span>
+                  <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> ללא עלויות רישוי שנתיות</span>
+                </div>
+
+                <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                  <a 
+                    href="https://wa.me/972526947202?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%95%D7%A4%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%9C%D7%92%D7%91%D7%99%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%94%D7%93%D7%99%D7%90%D7%9C%D7%95%D7%92%20%D7%94%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C%D7%99%20(%D7%92%D7%A4%22%D7%9F%2064342).%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition active:scale-95"
+                    id="hero_whatsapp_btn"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>שיחת וואטסאפ מהירה</span>
+                  </a>
+                  <button 
+                    type="button"
+                    onClick={() => setIsContactOpen(true)}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition active:scale-95 cursor-pointer"
+                    id="hero_contact_btn"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>תיאום שיחה / הצעה</span>
+                  </button>
+                </div>
+              </div>
             </div>
 
-            {/* Headline */}
-            <div className="flex flex-col-reverse md:flex-row md:items-center justify-between gap-6" id="hero_title_group">
-              <div className="space-y-3 max-w-2xl">
-                <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
-                  בינה מלאכותית שהופכת <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600">
-                    לכלי עבודה פדגוגי בידי המורים
-                  </span>
-                </h2>
-                <p className="text-lg text-slate-600 leading-relaxed font-medium">
-                  במקום הרצאות תיאורטיות – מטמיעים בצוות כלי עבודה אמיתיים שחוסכים שעות עבודה שבועיות, פותרים עומסים ומייצרים תוצרים מותאמים אישית לבית הספר.
-                </p>
+            {/* Vertical 9:16 Explainer Video Card */}
+            <div className="lg:col-span-4 flex flex-col items-center no-print" id="hero_video_wrapper">
+              <div className="w-full max-w-[270px] sm:max-w-[290px] rounded-3xl bg-slate-950 p-2 shadow-xl border border-slate-200 ring-1 ring-indigo-100">
+                <div className="aspect-[9/16] w-full rounded-2xl overflow-hidden bg-slate-950">
+                  <video
+                    src="/videos/ddialog-gefen-64342.mp4"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                    aria-label='סרטון הסבר קצר על תוכנית הדיאלוג הדיגיטלי גפ"ן 64342'
+                  />
+                </div>
               </div>
-
-              {/* Logo / Badge */}
-              <div className="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 bg-slate-50 p-3 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-center" id="hero_logo">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full filter drop-shadow-sm">
-                  <defs>
-                    <linearGradient id="hero-logo-grad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#1a73e8" />
-                      <stop offset="60%" stopColor="#7d2ae8" />
-                      <stop offset="100%" stopColor="#00c4cc" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M17 11C11.48 11 7 15.48 7 21C7 23.87 8.2 26.45 10.14 28.28L9.04 33.78C8.9 34.43 9.57 34.98 10.19 34.69L15.77 32.1C16.17 32.16 16.58 32.2 17 32.2C22.52 32.2 27 27.72 27 22.2C27 16.68 22.52 11 17 11Z" fill="url(#hero-logo-grad2)" opacity="0.8"/>
-                  <path d="M31 15C25.48 15 21 19.48 21 25C21 25.42 21.03 25.83 21.1 26.23L18.51 31.81C18.22 32.43 18.77 33.1 19.42 32.96L24.92 31.86C26.75 33.8 29.33 35 32.2 35C37.72 35 42.2 30.52 42.2 25C42.2 19.48 37.72 15 31 15Z" fill="url(#hero-logo-grad2)"/>
-                  <path d="M29 21L30.1 23.9L33 25L30.1 26.1L29 29L27.9 26.1L25 25L27.9 23.9L29 21Z" fill="#ffffff"/>
-                </svg>
-              </div>
-            </div>
-
-            {/* Quick Points & CTA */}
-            <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-4 text-sm font-semibold text-slate-700">
-                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> חיסכון של שעות עבודה שבועיות</span>
-                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> פיתוח משותף של כלים וסוכנים עם הצוות</span>
-                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> ללא עלויות רישוי שנתיות</span>
-              </div>
-
-              <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-                <a 
-                  href="https://wa.me/972526947202?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%95%D7%A4%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%9C%D7%92%D7%91%D7%99%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%94%D7%93%D7%99%D7%90%D7%9C%D7%95%D7%92%20%D7%94%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C%D7%99%20(%D7%92%D7%A4%22%D7%9F%2064342).%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition active:scale-95"
-                  id="hero_whatsapp_btn"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>שיחת וואטסאפ מהירה</span>
-                </a>
-                <button 
-                  type="button"
-                  onClick={() => setIsContactOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition active:scale-95 cursor-pointer"
-                  id="hero_contact_btn"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>תיאום שיחה / הצעה</span>
-                </button>
-              </div>
+              <span className="mt-2.5 text-xs font-bold text-slate-500">
+                צפו ב-33 שניות: איך זה עובד בשטח
+              </span>
             </div>
           </div>
         </section>
