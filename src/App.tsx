@@ -591,6 +591,10 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                   <Award className="w-4 h-4 text-indigo-600" />
                   חדשנות ויזמות פדגוגית
                 </span>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-purple-50 text-purple-700 border border-purple-100">
+                  <Sparkles className="w-4 h-4 text-purple-600" />
+                  טכנולוגיה מעצימה (UED)
+                </span>
               </div>
 
               {/* Headline */}
@@ -603,7 +607,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                     </span>
                   </h2>
                   <p className="text-lg text-slate-600 leading-relaxed font-medium">
-                    במקום הרצאות תיאורטיות – מטמיעים בצוות כלי עבודה אמיתיים שחוסכים שעות עבודה שבועיות, פותרים עומסים ומייצרים תוצרים מותאמים אישית לבית הספר.
+                    במקום עוד כלי שמעמיס על הקשב או מחליף חשיבה – מטמיעים בצוות טכנולוגיה מעצימה שמגדילה את יכולות המורה, חוסכת שעות עבודה שבועיות ומחזירה זמן איכות אנושי מחוץ למסך.
                   </p>
                 </div>
 
@@ -697,12 +701,12 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                     עומס ושחיקת מורים
                   </h4>
                   <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl">
-                    אוטומציה מלאה של בדיקות, מחוונים, מענה להורים ותכנון שיעורים – מחזירים לצוות שעות פנאי יקרות ומפחיתים תסכול שוטף.
+                    אוטומציה חכמה של בדיקות, מחוונים, מענה להורים ותכנון שיעורים – מחזירים לצוות שליטה, שקט נפשי ושעות פנאי יקרות מחוץ למסך.
                   </p>
                 </div>
               </div>
               <span className="text-sm font-bold px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-100 shrink-0 self-start md:self-center">
-                חיסכון מיידי בזמן
+                שליטה ושקט מחוץ למסך
               </span>
             </div>
 
@@ -717,7 +721,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                     פיתוח משותף של כלים וסוכנים למוסד
                   </h4>
                   <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl">
-                    לא רק צורכים טכנולוגיה קיימת – אנו מפתחים יחד עם הנהלת בית הספר והצוות כלים ייעודיים, סוכני תוכן ומפות דרכים שנשארים כנכס קבוע במוסד.
+                    בגישת &quot;מודל המאמן&quot; (נלמד ונשחרר) – מפתחים יחד עם הצוות כלים וסוכנים שבונים מסוגלות עצמית ועצמאות, כך שהיכולת נשארת בידי המורים גם כשהמסך נכבה.
                   </p>
                 </div>
               </div>
@@ -737,7 +741,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                     הקלה משמעותית בכתיבת תל"א
                   </h4>
                   <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl">
-                    הגדרת יעדים פדגוגיים ממוקדים, פישוט טקסטים לתלמידים מתקשים ועולים חדשים, והנגשה דינמית המותאמת לחינוך המיוחד ולכיתות שילוב.
+                    כמו &quot;מודל הגשר&quot; – טכנולוגיה שנותנת כנפיים ומסירה חסמים: הגדרת יעדים פדגוגיים, פישוט טקסטים והנגשה דינמית המותאמת לחינוך המיוחד ולכיתות שילוב.
                   </p>
                 </div>
               </div>
@@ -1024,14 +1028,57 @@ const handleFormSubmit = async (e: React.FormEvent) => {
               </div>
             </a>
 
-            {/* Row 3, Featured Full-Width Card: Avivim School Dashboard Demo */}
+            {/* Row 3, Card 1: Roshaket Academic Pace & Calm Demo */}
+            <a 
+              href="https://roshaket.web.app/?demo=1" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all duration-300 block cursor-pointer"
+            >
+              <div className="relative aspect-[16/9] bg-slate-50 overflow-hidden border-b border-slate-150">
+                <img 
+                  src="/showcase-roshaket.svg" 
+                  alt="ראשקט (Roshaket) - ניהול קצב למידה ושקט נפשי (דמו)" 
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-indigo-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
+                    <span>כניסה להתנסות בדמו חי</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </span>
+                </div>
+                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-indigo-800 shadow-sm border border-indigo-100">
+                  ניהול קצב למידה ושקט נפשי
+                </span>
+              </div>
+
+              <div className="p-4.5 flex items-center justify-between gap-3">
+                <div>
+                  <span className="inline-block text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full mb-1.5">
+                    התנסות חיה בנתוני דמו
+                  </span>
+                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">
+                    ראשקט (Roshaket) — עוזר סמסטר וקצב למידה
+                  </h4>
+                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                    מחזיר ללומדים ולצוותים שליטה ושקט נפשי מול עומס והתראות: חישוב קצב שבועי בזמן אמת, מעקב משימות וסנכרון חכם ליומן Google.
+                  </p>
+                </div>
+                <span className="text-sm font-bold text-indigo-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
+                  <span>התנסות</span>
+                  ←
+                </span>
+              </div>
+            </a>
+
+            {/* Row 3, Card 2: Avivim School Dashboard Demo */}
             <a 
               href="https://avivim.ddialog.co.il/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="md:col-span-2 group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-purple-300 transition-all duration-300 grid grid-cols-1 md:grid-cols-2 cursor-pointer"
+              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-purple-300 transition-all duration-300 block cursor-pointer"
             >
-              <div className="relative aspect-[16/9] md:aspect-auto bg-slate-50 overflow-hidden border-b md:border-b-0 md:border-l border-slate-150">
+              <div className="relative aspect-[16/9] bg-slate-50 overflow-hidden border-b border-slate-150">
                 <img 
                   src="/showcase-avivim.svg" 
                   alt="לוח בקרה ומענה הנהלה - בית ספר אביבים (דמו)" 
@@ -1048,25 +1095,22 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                 </span>
               </div>
 
-              <div className="p-6 flex flex-col justify-between gap-4">
+              <div className="p-4.5 flex items-center justify-between gap-3">
                 <div>
-                  <span className="inline-block text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-full mb-2">
+                  <span className="inline-block text-[11px] font-bold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full mb-1.5">
                     התנסות חיה בנתוני דמו
                   </span>
-                  <h4 className="text-lg md:text-xl font-bold text-slate-900 group-hover:text-purple-700 transition-colors">
+                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-purple-700 transition-colors">
                     לוח בקרה ומענה הנהלה — בית ספר אביבים
                   </h4>
-                  <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
                     מבט על מהודק להנהלה: ריכוז דיווחי ישיבות, מעקב פניות צוות, גרפים אינטראקטיביים ורשימות משימות חיות המתעדכנות בזמן אמת.
                   </p>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                  <span className="text-xs text-slate-500 font-medium">כולל סינון, כתיבת הערות ורשימות משימות חיות</span>
-                  <span className="text-sm font-bold text-purple-700 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
-                    <span>התנסות</span>
-                    ←
-                  </span>
-                </div>
+                <span className="text-sm font-bold text-purple-700 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
+                  <span>התנסות</span>
+                  ←
+                </span>
               </div>
             </a>
 
@@ -1363,7 +1407,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                 </div>
                 
                 <p className="text-base md:text-lg text-slate-600 leading-relaxed">
-                  מרצה ומלווה מוסדות חינוך, הנהלות ורשויות מקומיות. מביא איתו ניסיון עשיר, פרקטי ונגיש בשטח בליווי צוותי חינוך ופיתוח פתרונות מותאמים אישית (כולל מענה ייעודי לחינוך מיוחד, כיתות שילוב ותל&quot;א), תוך הבנה עמוקה של צרכי מנהלים ומורים בעבודת השטח היומיומית.
+                  מרצה ומלווה מוסדות חינוך, הנהלות ורשויות מקומיות. מביא איתו ניסיון עשיר, פרקטי ונגיש בשטח בליווי צוותי חינוך ופיתוח פתרונות מותאמים אישית (כולל מענה ייעודי לחינוך מיוחד, כיתות שילוב ותל&quot;א), תוך הבנה עמוקה של צרכי מנהלים ומורים בעבודת השטח היומיומית. כל הכלים בתוכנית נבנים ברוח עקרונות <strong>UED (עיצוב מעצים משתמש – מכון UED)</strong>: טכנולוגיה שקטה שעומדת ברקע ומחזירה לצוותי החינוך את הזמן, הסמכות והנוכחות האנושית בכיתה.
                 </p>
 
                 {/* Direct Action badged communication list */}
