@@ -50,7 +50,7 @@ export default function App() {
     school: "",
     contact: "",
     email: "",
-    track: "מסלול ב': מודל קפסולה",
+    track: "מסלול ב': קפסולת בנייה והטמעה (8 מפגשים)",
     notes: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -289,6 +289,13 @@ const handleFormSubmit = async (e: React.FormEvent) => {
     }, 2500);
   };
 
+  const openContactWithTrack = (trackName?: string) => {
+    if (trackName) {
+      setFormData((prev) => ({ ...prev, track: trackName }));
+    }
+    setIsContactOpen(true);
+  };
+
   return (
     <div className="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased text-right" dir="rtl" id="app_root">
       
@@ -328,7 +335,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                 onClick={() => {
                   setIsContactOpen(false);
                   setIsSubmitted(false);
-                  setFormData({ name: "", role: "", school: "", contact: "", email: "", track: "מסלול ב': מודל קפסולה", notes: "" });
+                  setFormData({ name: "", role: "", school: "", contact: "", email: "", track: "מסלול ב': קפסולת בנייה והטמעה (8 מפגשים)", notes: "" });
                 }}
                 className="absolute top-4 left-4 p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition cursor-pointer"
                 id="close_contact_modal_btn"
@@ -428,9 +435,9 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                         onChange={(e) => setFormData({ ...formData, track: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all outline-none bg-white"
                       >
-                        <option value="מסלול א': הרצאת השראה וחשיפה">מסלול א': הרצאת השראה וחשיפה (חד-פעמי)</option>
-                        <option value="מסלול ב': מודל קפסולה">מסלול ב': מודל קפסולה (פיילוט של 8 מפגשים)</option>
-                        <option value="מסלול ג': ארכיטקטורה וליווי שנתי">מסלול ג': ארכיטקטורה וליווי פדגוגי שנתי (הטמעה מוסדית)</option>
+                        <option value="מסלול א': פיילוט של כאב אחד (חד-פעמי)">מסלול א': פיילוט של כאב אחד (מפגש הדגמה ובנייה ראשונה)</option>
+                        <option value="מסלול ב': קפסולת בנייה והטמעה (8 מפגשים)">מסלול ב': קפסולת בנייה והטמעה (צוות חלוץ – 8 מפגשים)</option>
+                        <option value="מסלול ג': מערכת התפעול החיה של בית הספר (ליווי שנתי)">מסלול ג': מערכת התפעול החיה של בית הספר (ליווי שנתי)</option>
                       </select>
                     </div>
 
@@ -497,7 +504,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                     onClick={() => {
                       setIsContactOpen(false);
                       setIsSubmitted(false);
-                      setFormData({ name: "", role: "", school: "", contact: "", email: "", track: "מסלול ב': מודל קפסולה", notes: "" });
+                      setFormData({ name: "", role: "", school: "", contact: "", email: "", track: "מסלול ב': קפסולת בנייה והטמעה (8 מפגשים)", notes: "" });
                     }}
                     className="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition cursor-pointer active:scale-95"
                     id="close_success_modal_btn"
@@ -539,9 +546,9 @@ const handleFormSubmit = async (e: React.FormEvent) => {
 
           {/* Quick Nav Links (Desktop) */}
           <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600" id="header_nav">
+            <a href="#showcase_section" className="hover:text-indigo-600 transition">מערכות חיות</a>
             <a href="#pain_points_section" className="hover:text-indigo-600 transition">מה זה פותר?</a>
             <a href="#collaboration_tracks_section" className="hover:text-indigo-600 transition">מסלולים</a>
-            <a href="#showcase_section" className="hover:text-indigo-600 transition">כלים מהשטח</a>
             <a href="#syllabus_section" className="hover:text-indigo-600 transition">סילבוס</a>
           </nav>
 
@@ -582,17 +589,17 @@ const handleFormSubmit = async (e: React.FormEvent) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-6">
               {/* Top Badges */}
-              <div className="flex flex-wrap items-center gap-2.5" id="hero_badges">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <CheckCircle className="w-4 h-4 text-emerald-600" />
-                  מאושר גפ"ן (מספר 64342) • מסלול ירוק
+              <div className="flex flex-wrap items-center gap-2" id="hero_badges">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                  מאושר גפ"ן (64342) • מסלול ירוק
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                  <Award className="w-4 h-4 text-indigo-600" />
-                  חדשנות ויזמות פדגוגית
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                  <Award className="w-4 h-4 text-indigo-600 shrink-0" />
+                  מערכות חיות לצוותי חינוך
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-purple-50 text-purple-700 border border-purple-100">
-                  <Sparkles className="w-4 h-4 text-purple-600" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-purple-50 text-purple-700 border border-purple-100">
+                  <Sparkles className="w-4 h-4 text-purple-600 shrink-0" />
                   טכנולוגיה מעצימה (UED)
                 </span>
               </div>
@@ -600,14 +607,14 @@ const handleFormSubmit = async (e: React.FormEvent) => {
               {/* Headline */}
               <div className="flex flex-col-reverse md:flex-row md:items-center justify-between gap-6" id="hero_title_group">
                 <div className="space-y-3 max-w-2xl">
-                  <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
-                    בינה מלאכותית שהופכת <br />
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
+                    הופכים כאבי ראש יומיומיים של בית הספר <br className="hidden sm:inline" />
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600">
-                      לכלי עבודה פדגוגי בידי המורים
+                      למערכת חיה, פשוטה ותפורה לצוות שלכם.
                     </span>
                   </h2>
-                  <p className="text-lg text-slate-600 leading-relaxed font-medium">
-                    במקום עוד כלי שמעמיס על הקשב או מחליף חשיבה – מטמיעים בצוות טכנולוגיה מעצימה שמגדילה את יכולות המורה, חוסכת שעות עבודה שבועיות ומחזירה זמן איכות אנושי מחוץ למסך.
+                  <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-medium">
+                    במקום להוסיף עוד תוכנת מדף מסורבלת או עוד השתלמות שתישאר במצגת — אנחנו לוקחים את הטפסים, המעקבים, הדוחות ושגרות העבודה של הצוות, ובונים מהם תוך ימים כלים חכמים שיושבים על ה-<span dir="ltr" className="inline-block font-semibold text-slate-700">Google Workspace</span> שכבר יש לכם. בלי עלויות רישוי, ובלי מאמץ מיותר מהמורים.
                   </p>
                 </div>
 
@@ -630,13 +637,21 @@ const handleFormSubmit = async (e: React.FormEvent) => {
 
               {/* Quick Points & CTA */}
               <div className="pt-4 border-t border-slate-100 flex flex-col gap-5">
-                <div className="flex flex-wrap gap-4 text-sm font-semibold text-slate-700">
-                  <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> חיסכון של שעות עבודה שבועיות</span>
-                  <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> פיתוח משותף של כלים וסוכנים עם הצוות</span>
-                  <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> ללא עלויות רישוי שנתיות</span>
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-4 text-sm font-semibold text-slate-700">
+                  <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> מערכת עובדת תוך ימים (מותאמת לתל&quot;א ולשגרות בית הספר)</span>
+                  <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> אפס חיכוך לצוות — לא צריך ללמוד תוכנה חדשה</span>
+                  <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600 shrink-0" /> ללא עלויות רישוי שנתיות — הכול נשאר כנכס של המוסד</span>
                 </div>
 
-                <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <div className="w-full flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
+                  <a 
+                    href="#showcase_section"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition active:scale-95"
+                    id="hero_showcase_btn"
+                  >
+                    <Layers className="w-4 h-4" />
+                    <span>לצפייה במערכות חיות מהשטח</span>
+                  </a>
                   <a 
                     href="https://wa.me/972526947202?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%95%D7%A4%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%9C%D7%92%D7%91%D7%99%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%94%D7%93%D7%99%D7%90%D7%9C%D7%95%D7%92%20%D7%94%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C%D7%99%20(%D7%92%D7%A4%22%D7%9F%2064342).%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D."
                     target="_blank"
@@ -645,15 +660,15 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                     id="hero_whatsapp_btn"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    <span>שיחת וואטסאפ מהירה</span>
+                    <span>שיחת וואטסאפ מהירה (10 דקות)</span>
                   </a>
                   <button 
                     type="button"
-                    onClick={() => setIsContactOpen(true)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition active:scale-95 cursor-pointer"
+                    onClick={() => openContactWithTrack()}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-sm transition active:scale-95 cursor-pointer"
                     id="hero_contact_btn"
                   >
-                    <Phone className="w-4 h-4" />
+                    <Phone className="w-4 h-4 text-indigo-600" />
                     <span>תיאום שיחה / הצעה</span>
                   </button>
                 </div>
@@ -666,9 +681,10 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                 <div className="aspect-[9/16] w-full rounded-2xl overflow-hidden bg-slate-950">
                   <video
                     src="/videos/ddialog-gefen-64342.mp4"
+                    poster="/og-image.png"
                     controls
                     playsInline
-                    preload="metadata"
+                    preload="auto"
                     className="w-full h-full object-cover"
                     aria-label='סרטון הסבר קצר על תוכנית הדיאלוג הדיגיטלי גפ"ן 64342'
                   />
@@ -678,6 +694,273 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                 צפו ב-33 שניות: איך זה עובד בשטח
               </span>
             </div>
+          </div>
+        </section>
+
+        {/* Live In-Field Showcase (Appears directly after hero) */}
+        <section className="space-y-4" id="showcase_section">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block">מערכות חיות בפעולה</span>
+              <h3 className="text-xl md:text-2xl font-extrabold text-slate-900">ככה נראית מערכת חיה שכבר עובדת בשטח</h3>
+              <p className="text-sm text-slate-500 mt-1">לחצו על כל דוגמה להתנסות חיה בנתוני דמו — בלי הרשמה:</p>
+            </div>
+            <button 
+              onClick={() => openContactWithTrack()}
+              className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition self-start sm:self-end cursor-pointer"
+            >
+              רוצים כלי מותאם לבית ספרכם? דברו איתנו ←
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            {/* Row 1, Col 1: TLA Roadmap */}
+            <a 
+              href="https://tala.ddialog.co.il/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-teal-300 transition-all duration-300 flex flex-col cursor-pointer"
+            >
+              <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden border-b border-slate-150">
+                <img 
+                  src="/showcase-tla.png" 
+                  alt="מפת דרכים דיגיטלית לבניית תל''א" 
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-teal-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
+                    <span>כניסה לאפליקציה והתנסות בדמו</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </span>
+                </div>
+                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-teal-800 shadow-sm border border-teal-100">
+                  אפליקציה פדגוגית לתל"א
+                </span>
+              </div>
+
+              <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
+                    מפת דרכים דיגיטלית לבניית תל"א
+                  </h4>
+                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                    מלווה את המחנכת צעד-אחר-צעד בבניית התל&quot;א: פירוק שלבים, צ&apos;ק-ליסטים אינטראקטיביים, מד התקדמות וסנכרון מלא מול תיקיית הדרייב של הכיתה.
+                  </p>
+                </div>
+                <span className="text-sm font-bold text-teal-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
+                  <span>התנסות</span>
+                  ←
+                </span>
+              </div>
+            </a>
+
+            {/* Row 1, Col 2: Shiraz Assistant */}
+            <a 
+              href="https://shiraz.ddialog.co.il/?v=1" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-pink-300 transition-all duration-300 flex flex-col cursor-pointer"
+            >
+              <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden border-b border-slate-150">
+                <img 
+                  src="/showcase-shiraz.png" 
+                  alt="סוכן תוכן וסימולציות מוסדי" 
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-pink-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
+                    <span>פתיחת הסוכן בדפדפן</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </span>
+                </div>
+                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-pink-800 shadow-sm border border-pink-100">
+                  עוזר הוראה וסוכן תוכן
+                </span>
+              </div>
+
+              <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-pink-600 transition-colors">
+                    סוכן תוכן ומערכי שיעור (מודל שיראז)
+                  </h4>
+                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                    עוזר הוראה שמכיר את שפת בית הספר: בונה מערכי שיעור, מתאים תכנים לרמות שונות בכיתה ומכין כרטיסיות וסימולציות בדקות.
+                  </p>
+                </div>
+                <span className="text-sm font-bold text-pink-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
+                  <span>התנסות</span>
+                  ←
+                </span>
+              </div>
+            </a>
+
+            {/* Row 2, Col 1: Live Custom Gem (Under TLA) */}
+            <a 
+              href="https://gemini.google.com/gem/ff93ce7e667b?usp=sharing" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all duration-300 flex flex-col cursor-pointer"
+            >
+              <div className="relative aspect-[16/9] bg-slate-900 overflow-hidden border-b border-slate-150">
+                <img 
+                  src="/showcase-gem.png" 
+                  alt="עוזר Gems ייעודי ב-Gemini" 
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-indigo-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
+                    <span>פתיחת ה-Gem ב-Gemini</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </span>
+                </div>
+                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-indigo-800 shadow-sm border border-indigo-100">
+                  Google Gemini Gem
+                </span>
+              </div>
+
+              <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    עוזר Gems ייעודי (התנסות חיה)
+                  </h4>
+                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                    לוקח נתונים גולמיים מהצוות על התלמיד, ומנסח מהם תוך שניות סיכום פרופיל תפקודי מקצועי, מסודר ומוכן לישיבת תל&quot;א.
+                  </p>
+                </div>
+                <span className="text-sm font-bold text-indigo-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
+                  <span>התנסות</span>
+                  ←
+                </span>
+              </div>
+            </a>
+
+            {/* Row 2, Col 2: DNA Diagnostic Tool / EduMap (Under Shiraz) */}
+            <a 
+              href="https://edumap-519fb.web.app/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-emerald-300 transition-all duration-300 flex flex-col cursor-pointer"
+            >
+              <div className="relative aspect-[16/9] bg-slate-50 overflow-hidden border-b border-slate-150">
+                <img 
+                  src="/showcase-dna.png" 
+                  alt="DNA ארגוני כלי אבחון" 
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-emerald-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
+                    <span>פתיחת כלי האבחון בדפדפן</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </span>
+                </div>
+                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-emerald-800 shadow-sm border border-emerald-100">
+                  כלי אבחון ארגוני
+                </span>
+              </div>
+
+              <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                    DNA ארגוני - כלי אבחון
+                  </h4>
+                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                    מיפוי מהיר לצוות ולהנהלה: מזהה חוזקות, צווארי בקבוק ואתגרים בתהליכי העבודה ובתרבות הארגונית של בית הספר.
+                  </p>
+                </div>
+                <span className="text-sm font-bold text-emerald-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
+                  <span>התנסות</span>
+                  ←
+                </span>
+              </div>
+            </a>
+
+            {/* Row 3, Card 1: Roshaket Academic Pace & Calm Demo */}
+            <a 
+              href="https://roshaket.web.app/?demo=1" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all duration-300 block cursor-pointer"
+            >
+              <div className="relative aspect-[16/9] bg-slate-50 overflow-hidden border-b border-slate-150">
+                <img 
+                  src="/showcase-roshaket.svg" 
+                  alt="ראשקט (Roshaket) - ניהול קצב למידה ושקט נפשי (דמו)" 
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-indigo-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
+                    <span>כניסה להתנסות בדמו חי</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </span>
+                </div>
+                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-indigo-800 shadow-sm border border-indigo-100">
+                  ניהול קצב למידה ושקט נפשי
+                </span>
+              </div>
+
+              <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span className="inline-block text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full mb-1.5">
+                    התנסות חיה בנתוני דמו
+                  </span>
+                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">
+                    ראשקט (Roshaket) — עוזר סמסטר וקצב למידה
+                  </h4>
+                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                    מחזיר ללומדים ולצוותים שליטה ושקט נפשי מול עומס והתראות: חישוב קצב שבועי בזמן אמת, מעקב משימות וסנכרון חכם ליומן Google.
+                  </p>
+                </div>
+                <span className="text-sm font-bold text-indigo-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
+                  <span>התנסות</span>
+                  ←
+                </span>
+              </div>
+            </a>
+
+            {/* Row 3, Card 2: Avivim School Dashboard Demo */}
+            <a 
+              href="https://avivim.ddialog.co.il/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-purple-300 transition-all duration-300 block cursor-pointer"
+            >
+              <div className="relative aspect-[16/9] bg-slate-50 overflow-hidden border-b border-slate-150">
+                <img 
+                  src="/showcase-avivim.svg" 
+                  alt="לוח בקרה ומענה הנהלה - בית ספר אביבים (דמו)" 
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-purple-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
+                    <span>כניסה ללוח הבקרה (דמו חי)</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </span>
+                </div>
+                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-purple-800 shadow-sm border border-purple-100">
+                  דשבורד הנהלה וניהול צוות
+                </span>
+              </div>
+
+              <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span className="inline-block text-[11px] font-bold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full mb-1.5">
+                    התנסות חיה בנתוני דמו
+                  </span>
+                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-purple-700 transition-colors">
+                    לוח בקרה ומענה הנהלה — בית ספר אביבים
+                  </h4>
+                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                    מבט על מהודק להנהלה: ריכוז דיווחי ישיבות, מעקב פניות צוות, גרפים אינטראקטיביים ורשימות משימות חיות המתעדכנות בזמן אמת.
+                  </p>
+                </div>
+                <span className="text-sm font-bold text-purple-700 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
+                  <span>התנסות</span>
+                  ←
+                </span>
+              </div>
+            </a>
+
           </div>
         </section>
 
@@ -776,63 +1059,72 @@ const handleFormSubmit = async (e: React.FormEvent) => {
         {/* 3 Tracks - Compact & Action Oriented */}
         <section className="space-y-4" id="collaboration_tracks_section">
           <div className="space-y-1">
-            <span className="text-sm font-bold text-indigo-600 uppercase tracking-wider block">מסלולי הפעלה בגפ"ן</span>
-            <h3 className="text-xl md:text-2xl font-extrabold text-slate-900">בחרו את הפורמט המתאים לבית ספרכם</h3>
+            <span className="text-sm font-bold text-indigo-600 uppercase tracking-wider block">איך מתחילים לעבוד יחד?</span>
+            <h3 className="text-xl md:text-2xl font-extrabold text-slate-900">בחרו את המסלול המתאים לבית ספרכם (ניתן להזמין בגפ&quot;ן – תוכנית 64342)</h3>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5" id="collaboration_tracks_grid">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5" id="collaboration_tracks_grid">
             
             {/* Track A */}
             <div className="bg-white p-5 rounded-2xl border border-slate-150 shadow-sm flex flex-col justify-between space-y-4">
-              <div className="space-y-2">
-                <span className="text-xs font-bold text-blue-600 uppercase">חד-פעמי</span>
-                <h4 className="text-lg font-bold text-slate-900">הרצאת השראה וחשיפה</h4>
+              <div className="space-y-2.5">
+                <span className="text-xs font-bold text-blue-600 uppercase">מסלול 1 · הדלת (חד-פעמי / קצר)</span>
+                <h4 className="text-lg font-bold text-slate-900">פיילוט של כאב אחד (מפגש הדגמה ובנייה ראשונה)</h4>
+                <p className="text-xs font-semibold text-slate-500">
+                  למי זה מתאים: הנהלה או צוות שרוצים לראות תוצאה אמיתית לפני שמתחייבים לתהליך.
+                </p>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  מפגש ממוקד לכלל הצוות לפתיחת הראש, חשיפה לכלים פדגוגיים חכמים והפגת חסמים ראשוניים.
+                  בוחרים יחד כאב ראש אחד בוער בבית הספר (טופסולוגיה, מעקב ישיבות, כתיבת תל&quot;א או דוח תקופתי) — ויוצאים עם כלי עובד ראשון שממחיש לצוות איך זה עובד בשטח.
                 </p>
               </div>
               <button 
-                onClick={() => setIsContactOpen(true)}
-                className="w-full py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-bold rounded-xl border border-slate-200 transition"
+                onClick={() => openContactWithTrack("מסלול א': פיילוט של כאב אחד (חד-פעמי)")}
+                className="w-full py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-bold rounded-xl border border-slate-200 transition cursor-pointer"
               >
-                לפרטים ותיאום
+                תיאום מפגש פיילוט
               </button>
             </div>
 
             {/* Track B */}
             <div className="bg-white p-5 rounded-2xl border-2 border-indigo-600 shadow-md flex flex-col justify-between space-y-4 relative">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-indigo-600 uppercase">המסלול המוביל</span>
-                  <span className="text-xs bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full font-bold">8 מפגשים</span>
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-indigo-600 uppercase">מסלול 2 · המסלול המוביל</span>
+                  <span className="text-xs bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full font-bold shrink-0">8 מפגשים</span>
                 </div>
-                <h4 className="text-lg font-bold text-slate-900">מודל קפסולה (צוות חלוץ)</h4>
+                <h4 className="text-lg font-bold text-slate-900">קפסולת בנייה והטמעה (צוות חלוץ)</h4>
+                <p className="text-xs font-semibold text-indigo-700/80">
+                  למי זה מתאים: צוות מוביל (הנהלה, רכזים ומחנכות) שרוצה להפוך רעיונות ושיטות פדגוגיות לכלים יומיומיים.
+                </p>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  השתלמות מעשית לצוות מוביל (רכזים ומחנכות) לבניית עוזרי הוראה ופתרונות פדגוגיים מותאמים אישית לבית הספר.
+                  לא &quot;קורס פרומפטים&quot; — אלא 8 מפגשים מעשיים שבהם בונים יחד את המערכות והעוזרים החיים של בית הספר, בודקים אותם בשטח מול מורים ותלמידים, ויוצרים הצלחות קטנות שמושכות את שאר חדר המורים להצטרף מעצמו.
                 </p>
               </div>
               <button 
-                onClick={() => setIsContactOpen(true)}
-                className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl transition shadow-sm"
+                onClick={() => openContactWithTrack("מסלול ב': קפסולת בנייה והטמעה (8 מפגשים)")}
+                className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl transition shadow-sm cursor-pointer"
               >
-                תיאום פיילוט קפסולה
+                תיאום קפסולה לבית הספר
               </button>
             </div>
 
             {/* Track C */}
             <div className="bg-white p-5 rounded-2xl border border-slate-150 shadow-sm flex flex-col justify-between space-y-4">
-              <div className="space-y-2">
-                <span className="text-xs font-bold text-purple-600 uppercase">שנתי</span>
-                <h4 className="text-lg font-bold text-slate-900">ארכיטקטורה וליווי פדגוגי שנתי</h4>
+              <div className="space-y-2.5">
+                <span className="text-xs font-bold text-purple-600 uppercase">מסלול 3 · הסקייל המוסדי (שנתי)</span>
+                <h4 className="text-lg font-bold text-slate-900">מערכת התפעול החיה של בית הספר (ליווי שנתי)</h4>
+                <p className="text-xs font-semibold text-slate-500">
+                  למי זה מתאים: בתי ספר, רשתות ואגפי חינוך שרוצים להחליף בירוקרטיה ומערכות &quot;מתות&quot; בתשתית דיגיטלית חיה.
+                </p>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  ליווי מתמשך והטמעת תהליכי עבודה חכמים במערכות בית הספר (סביבת Google Workspace / Drive / צפונט), לצד פיתוח מתמיד של נכסים פדגוגיים למוסד.
+                  הקמה ותחזוקה של פורטל בית-ספרי מותאם אישית — לוח בקרה להנהלה, מעקב פניות ומשימות, כלי תל&quot;א ופדגוגיה מותאמים, והטמעה רציפה לצוות לאורך השנה על גבי סביבת Google הבית-ספרית (באפס חשיפת מידע רגיש).
                 </p>
               </div>
               <button 
-                onClick={() => setIsContactOpen(true)}
+                onClick={() => openContactWithTrack("מסלול ג': מערכת התפעול החיה של בית הספר (ליווי שנתי)")}
                 className="w-full py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-bold rounded-xl border border-slate-200 transition cursor-pointer"
               >
-                תיאום מתווה שנתי לבית הספר
+                תיאום מתווה שנתי
               </button>
             </div>
 
@@ -850,272 +1142,6 @@ const handleFormSubmit = async (e: React.FormEvent) => {
             <span>תיאום שיחת ייעוץ והתאמה אישית לבית הספר • צור קשר</span>
           </button>
         </div>
-
-        {/* Live In-Field Showcase (Appears directly after hero) */}
-        <section className="space-y-4" id="showcase_section">
-          <div className="flex items-center justify-between">
-            <div>
-              <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block">תוצרים מן השטח</span>
-              <h3 className="text-xl md:text-2xl font-extrabold text-slate-900">דוגמאות לכלים שאנו מפתחים יחד עם הצוותים</h3>
-            </div>
-            <button 
-              onClick={() => setIsContactOpen(true)}
-              className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition hidden sm:block"
-            >
-              רוצים כלי מותאם לבית ספרכם? דברו איתנו ←
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            {/* Row 1, Col 1: TLA Roadmap */}
-            <a 
-              href="https://tala.ddialog.co.il/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-teal-300 transition-all duration-300 flex flex-col cursor-pointer"
-            >
-              <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden border-b border-slate-150">
-                <img 
-                  src="/showcase-tla.png" 
-                  alt="מפת דרכים דיגיטלית לבניית תל''א" 
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-teal-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
-                    <span>כניסה לאפליקציה והתנסות בדמו</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </span>
-                </div>
-                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-teal-800 shadow-sm border border-teal-100">
-                  אפליקציה פדגוגית לתל"א
-                </span>
-              </div>
-
-              <div className="p-4.5 flex items-center justify-between">
-                <div>
-                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
-                    מפת דרכים דיגיטלית לבניית תל"א
-                  </h4>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    מלווה את המחנכת צעד-אחר-צעד בבניית התל&quot;א: פירוק שלבים, צ&apos;ק-ליסטים אינטראקטיביים, מד התקדמות וסנכרון מלא מול תיקיית הדרייב של הכיתה.
-                  </p>
-                </div>
-                <span className="text-sm font-bold text-teal-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
-                  <span>התנסות</span>
-                  ←
-                </span>
-              </div>
-            </a>
-
-            {/* Row 1, Col 2: Shiraz Assistant */}
-            <a 
-              href="https://shiraz.ddialog.co.il/?v=1" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-pink-300 transition-all duration-300 flex flex-col cursor-pointer"
-            >
-              <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden border-b border-slate-150">
-                <img 
-                  src="/showcase-shiraz.png" 
-                  alt="סוכן תוכן וסימולציות מוסדי" 
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-pink-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
-                    <span>פתיחת הסוכן בדפדפן</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </span>
-                </div>
-                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-pink-800 shadow-sm border border-pink-100">
-                  עוזר הוראה וסוכן תוכן
-                </span>
-              </div>
-
-              <div className="p-4.5 flex items-center justify-between">
-                <div>
-                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-pink-600 transition-colors">
-                    סוכן תוכן ומערכי שיעור (מודל שיראז)
-                  </h4>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    עוזר הוראה שמכיר את שפת בית הספר: בונה מערכי שיעור, מתאים תכנים לרמות שונות בכיתה ומכין כרטיסיות וסימולציות בדקות.
-                  </p>
-                </div>
-                <span className="text-sm font-bold text-pink-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
-                  <span>התנסות</span>
-                  ←
-                </span>
-              </div>
-            </a>
-
-            {/* Row 2, Col 1: Live Custom Gem (Under TLA) */}
-            <a 
-              href="https://gemini.google.com/gem/ff93ce7e667b?usp=sharing" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all duration-300 flex flex-col cursor-pointer"
-            >
-              <div className="relative aspect-[16/9] bg-slate-900 overflow-hidden border-b border-slate-150">
-                <img 
-                  src="/showcase-gem.png" 
-                  alt="עוזר Gems ייעודי ב-Gemini" 
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-indigo-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
-                    <span>פתיחת ה-Gem ב-Gemini</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </span>
-                </div>
-                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-indigo-800 shadow-sm border border-indigo-100">
-                  Google Gemini Gem
-                </span>
-              </div>
-
-              <div className="p-4.5 flex items-center justify-between">
-                <div>
-                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                    עוזר Gems ייעודי (התנסות חיה)
-                  </h4>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    לוקח נתונים גולמיים מהצוות על התלמיד, ומנסח מהם תוך שניות סיכום פרופיל תפקודי מקצועי, מסודר ומוכן לישיבת תל&quot;א.
-                  </p>
-                </div>
-                <span className="text-sm font-bold text-indigo-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
-                  <span>התנסות</span>
-                  ←
-                </span>
-              </div>
-            </a>
-
-            {/* Row 2, Col 2: DNA Diagnostic Tool / EduMap (Under Shiraz) */}
-            <a 
-              href="https://edumap-519fb.web.app/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-emerald-300 transition-all duration-300 flex flex-col cursor-pointer"
-            >
-              <div className="relative aspect-[16/9] bg-slate-50 overflow-hidden border-b border-slate-150">
-                <img 
-                  src="/showcase-dna.png" 
-                  alt="DNA ארגוני כלי אבחון" 
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-emerald-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
-                    <span>פתיחת כלי האבחון בדפדפן</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </span>
-                </div>
-                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-emerald-800 shadow-sm border border-emerald-100">
-                  כלי אבחון ארגוני
-                </span>
-              </div>
-
-              <div className="p-4.5 flex items-center justify-between">
-                <div>
-                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                    DNA ארגוני - כלי אבחון
-                  </h4>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    מיפוי מהיר לצוות ולהנהלה: מזהה חוזקות, צווארי בקבוק ואתגרים בתהליכי העבודה ובתרבות הארגונית של בית הספר.
-                  </p>
-                </div>
-                <span className="text-sm font-bold text-emerald-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
-                  <span>התנסות</span>
-                  ←
-                </span>
-              </div>
-            </a>
-
-            {/* Row 3, Card 1: Roshaket Academic Pace & Calm Demo */}
-            <a 
-              href="https://roshaket.web.app/?demo=1" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all duration-300 block cursor-pointer"
-            >
-              <div className="relative aspect-[16/9] bg-slate-50 overflow-hidden border-b border-slate-150">
-                <img 
-                  src="/showcase-roshaket.svg" 
-                  alt="ראשקט (Roshaket) - ניהול קצב למידה ושקט נפשי (דמו)" 
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-indigo-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
-                    <span>כניסה להתנסות בדמו חי</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </span>
-                </div>
-                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-indigo-800 shadow-sm border border-indigo-100">
-                  ניהול קצב למידה ושקט נפשי
-                </span>
-              </div>
-
-              <div className="p-4.5 flex items-center justify-between gap-3">
-                <div>
-                  <span className="inline-block text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full mb-1.5">
-                    התנסות חיה בנתוני דמו
-                  </span>
-                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">
-                    ראשקט (Roshaket) — עוזר סמסטר וקצב למידה
-                  </h4>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    מחזיר ללומדים ולצוותים שליטה ושקט נפשי מול עומס והתראות: חישוב קצב שבועי בזמן אמת, מעקב משימות וסנכרון חכם ליומן Google.
-                  </p>
-                </div>
-                <span className="text-sm font-bold text-indigo-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
-                  <span>התנסות</span>
-                  ←
-                </span>
-              </div>
-            </a>
-
-            {/* Row 3, Card 2: Avivim School Dashboard Demo */}
-            <a 
-              href="https://avivim.ddialog.co.il/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-purple-300 transition-all duration-300 block cursor-pointer"
-            >
-              <div className="relative aspect-[16/9] bg-slate-50 overflow-hidden border-b border-slate-150">
-                <img 
-                  src="/showcase-avivim.svg" 
-                  alt="לוח בקרה ומענה הנהלה - בית ספר אביבים (דמו)" 
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-purple-600/90 backdrop-blur-sm px-3.5 py-1.5 rounded-lg shadow">
-                    <span>כניסה ללוח הבקרה (דמו חי)</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </span>
-                </div>
-                <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-purple-800 shadow-sm border border-purple-100">
-                  דשבורד הנהלה וניהול צוות
-                </span>
-              </div>
-
-              <div className="p-4.5 flex items-center justify-between gap-3">
-                <div>
-                  <span className="inline-block text-[11px] font-bold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full mb-1.5">
-                    התנסות חיה בנתוני דמו
-                  </span>
-                  <h4 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-purple-700 transition-colors">
-                    לוח בקרה ומענה הנהלה — בית ספר אביבים
-                  </h4>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    מבט על מהודק להנהלה: ריכוז דיווחי ישיבות, מעקב פניות צוות, גרפים אינטראקטיביים ורשימות משימות חיות המתעדכנות בזמן אמת.
-                  </p>
-                </div>
-                <span className="text-sm font-bold text-purple-700 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
-                  <span>התנסות</span>
-                  ←
-                </span>
-              </div>
-            </a>
-
-          </div>
-        </section>
 
         {/* Learning Map - Syllabus Interactive Section */}
         <section className="space-y-8" id="syllabus_section">
@@ -1147,7 +1173,14 @@ const handleFormSubmit = async (e: React.FormEvent) => {
           <div className="space-y-4 max-w-4xl mx-auto" id="syllabus_accordion">
             {sessions.map((session) => {
               const isOpen = !!openSessions[session.id];
-              return (
+              const openContactWithTrack = (trackName?: string) => {
+    if (trackName) {
+      setFormData((prev) => ({ ...prev, track: trackName }));
+    }
+    setIsContactOpen(true);
+  };
+
+  return (
                 <div 
                   key={session.id}
                   className={`bg-white rounded-2xl border transition-all duration-300 ${
@@ -1276,7 +1309,14 @@ const handleFormSubmit = async (e: React.FormEvent) => {
             <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50 flex flex-col" id="inline_chat_messages">
               {chatMessages.map((msg, index) => {
                 const isUser = msg.role === "user";
-                return (
+                const openContactWithTrack = (trackName?: string) => {
+    if (trackName) {
+      setFormData((prev) => ({ ...prev, track: trackName }));
+    }
+    setIsContactOpen(true);
+  };
+
+  return (
                   <div 
                     key={index}
                     className={`flex ${isUser ? "justify-end" : "justify-start"} items-start gap-2.5`}
@@ -1668,7 +1708,14 @@ const handleFormSubmit = async (e: React.FormEvent) => {
               <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50 flex flex-col" id="floating_chat_messages">
                 {chatMessages.map((msg, index) => {
                   const isUser = msg.role === "user";
-                  return (
+                  const openContactWithTrack = (trackName?: string) => {
+    if (trackName) {
+      setFormData((prev) => ({ ...prev, track: trackName }));
+    }
+    setIsContactOpen(true);
+  };
+
+  return (
                     <div 
                       key={index}
                       className={`flex ${isUser ? "justify-end" : "justify-start"} items-start gap-2`}
