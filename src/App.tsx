@@ -549,7 +549,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
             <a href="#showcase_section" className="hover:text-indigo-600 transition">מערכות חיות</a>
             <a href="#pain_points_section" className="hover:text-indigo-600 transition">מה זה פותר?</a>
             <a href="#collaboration_tracks_section" className="hover:text-indigo-600 transition">מסלולים</a>
-            <a href="#syllabus_section" className="hover:text-indigo-600 transition">סילבוס</a>
+            <a href="#syllabus_section" className="hover:text-indigo-600 transition">איך זה עובד?</a>
           </nav>
 
           <div id="header_actions" className="flex items-center gap-2.5">
@@ -600,7 +600,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-purple-50 text-purple-700 border border-purple-100">
                   <Sparkles className="w-4 h-4 text-purple-600 shrink-0" />
-                  טכנולוגיה מעצימה (UED)
+                  טכנולוגיה פשוטה ושקטה
                 </span>
               </div>
 
@@ -1143,110 +1143,60 @@ const handleFormSubmit = async (e: React.FormEvent) => {
           </button>
         </div>
 
-        {/* Learning Map - Syllabus Interactive Section */}
+        {/* How It Works - 4 Simple Steps */}
         <section className="space-y-8" id="syllabus_section">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block">פילוח מתווה ההרצאות</span>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900">מפת הלמידה: 8 מפגשים אסטרטגיים</h3>
-              <p className="text-slate-500 text-sm">רצף למידה שימושי, מנוסח מנקודת מבט של הערך הפרקטי שהצוות שלכם יקבל בשטח:</p>
-            </div>
-            
-            {/* Collapse/Expand All Helpers */}
-            <div className="flex gap-2.5 no-print" id="syllabus_controls">
-              <button 
-                onClick={expandAll}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 hover:bg-indigo-100 active:scale-95 transition-all cursor-pointer"
-              >
-                הרחב הכל
-              </button>
-              <button 
-                onClick={collapseAll}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 active:scale-95 transition-all cursor-pointer"
-              >
-                צמצם הכל
-              </button>
-            </div>
+          <div className="space-y-2 max-w-3xl">
+            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block">איך זה באמת עובד בשטח?</span>
+            <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900">בלי הרצאות שנשכחות — 4 צעדים פשוטים שמכניסים שקט לשגרה</h3>
+            <p className="text-slate-600 text-base leading-relaxed">
+              אנחנו לא מצפים ממורים עייפים ללמוד עוד תוכנה מסובכת. הגישה שלנו בנויה על דבר אחד פשוט: להפוך את העבודה לכל כך קלה, שהיא פשוט קורית.
+            </p>
           </div>
 
-          {/* Interactive Accordion Map */}
-          <div className="space-y-4 max-w-4xl mx-auto" id="syllabus_accordion">
-            {sessions.map((session) => {
-              const isOpen = !!openSessions[session.id];
-              const openContactWithTrack = (trackName?: string) => {
-    if (trackName) {
-      setFormData((prev) => ({ ...prev, track: trackName }));
-    }
-    setIsContactOpen(true);
-  };
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto" id="how_it_works_grid">
+            {/* Step 1 */}
+            <div className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition space-y-2.5">
+              <div className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                <h4 className="font-bold text-slate-900 text-lg">מתחילים מדבר אחד קטן שמפריע עכשיו</h4>
+              </div>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                במקום לנסות להפוך את כל בית הספר ביום אחד, בוחרים יחד כאב ראש אחד אמיתי שגוזל זמן מהצוות (טפסים, תל&quot;א, ישיבות או מעקבים).
+              </p>
+            </div>
 
-  return (
-                <div 
-                  key={session.id}
-                  className={`bg-white rounded-2xl border transition-all duration-300 ${
-                    isOpen ? "border-indigo-200 ring-4 ring-indigo-50/50 shadow-md" : "border-slate-100 shadow-sm hover:border-slate-300"
-                  }`}
-                  id={`session_card_${session.id}`}
-                >
-                  {/* Summary/Header row */}
-                  <button 
-                    onClick={() => toggleSession(session.id)}
-                    className="w-full p-4 md:p-5 text-right flex justify-between items-center gap-4 hover:bg-slate-50/50 transition-colors cursor-pointer rounded-2xl focus:outline-none"
-                    aria-expanded={isOpen}
-                  >
-                    <div className="flex items-center gap-3.5">
-                      <span className={`w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center transition-colors ${
-                        isOpen ? "bg-indigo-600 text-white" : "bg-indigo-50 text-indigo-700"
-                      }`}>
-                        {session.id}
-                      </span>
-                      <span className="font-bold text-slate-900 text-base md:text-lg">{session.title}</span>
-                    </div>
-                    
-                    {/* Toggle Indicator Arrow */}
-                    <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-300 transform accordion-icon ${
-                      isOpen ? "rotate-180 text-indigo-600" : ""
-                    }`} />
-                  </button>
+            {/* Step 2 */}
+            <div className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition space-y-2.5">
+              <div className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                <h4 className="font-bold text-slate-900 text-lg">בונים כלי פשוט על מה שכבר פתוח לכם</h4>
+              </div>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                תוך ימים מקבלים כלי חי שעובד ישירות מתוך ה-<span dir="ltr" className="inline-block font-semibold text-slate-700">Google</span> שכולם כבר מכירים. בלי סיסמאות חדשות, בלי להתקין כלום ובלי לשבור את הראש.
+              </p>
+            </div>
 
-                  {/* Body Content with Print Support */}
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ 
-                      height: isOpen ? "auto" : 0, 
-                      opacity: isOpen ? 1 : 0 
-                    }}
-                    transition={{ duration: 0.25, ease: "easeInOut" }}
-                    className="overflow-hidden accordion-content print:!block print:!h-auto print:!opacity-100"
-                  >
-                    <div className="px-5 pb-5 pt-1 border-t border-slate-50 space-y-4 bg-slate-50/20">
-                      
-                      {/* Inner info grid */}
-                      <div className="grid md:grid-cols-12 gap-3 pt-2 text-base leading-relaxed text-slate-700">
-                        <div className="md:col-span-3 text-slate-500 font-bold flex items-center gap-1.5 md:flex-col md:items-start md:gap-1">
-                          <span className="inline-block bg-slate-100 text-slate-700 p-1 rounded">💼</span>
-                          <span>הערך הפרקטי לצוות: </span>
-                        </div>
-                        <div className="md:col-span-9 bg-white p-3.5 rounded-xl border border-slate-100">
-                          <p className="text-slate-700 font-medium">{session.value}</p>
-                        </div>
-                      </div>
+            {/* Step 3 */}
+            <div className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition space-y-2.5">
+              <div className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                <h4 className="font-bold text-slate-900 text-lg">מנסים עם 3–5 מורים ורואים הקלה מיד</h4>
+              </div>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                צוות קטן מנסה את הכלי ביום-יום, נותן פידבק אמיתי מהשטח, ומרגיש כבר מהשבוע הראשון שיש יותר אוויר ופחות עבודה בערב בבית.
+              </p>
+            </div>
 
-                      <div className="grid md:grid-cols-12 gap-3 text-base leading-relaxed text-slate-700">
-                        <div className="md:col-span-3 text-indigo-600 font-bold flex items-center gap-1.5 md:flex-col md:items-start md:gap-1">
-                          <span className="inline-block bg-indigo-50 text-indigo-700 p-1 rounded">✨</span>
-                          <span>תוצר המפגש: </span>
-                        </div>
-                        <div className="md:col-span-9 bg-indigo-50/30 p-3.5 rounded-xl border border-indigo-100/50">
-                          <p className="text-indigo-950 font-bold">{session.deliverable}</p>
-                        </div>
-                      </div>
-
-                    </div>
-                  </motion.div>
-                </div>
-              );
-            })}
+            {/* Step 4 */}
+            <div className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition space-y-2.5">
+              <div className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+                <h4 className="font-bold text-slate-900 text-lg">השאר מצטרפים כי הם רואים שזה עובד</h4>
+              </div>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                כשמורים בחדר המורים רואים שזה באמת חוסך שעות, הם מבקשים להצטרף בעצמם (בלי שצריך ללחוץ עליהם) — והמערכת נשארת שלכם לתמיד.
+              </p>
+            </div>
           </div>
 
           {/* Flexibility Info Box */}
@@ -1447,7 +1397,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
                 </div>
                 
                 <p className="text-base md:text-lg text-slate-600 leading-relaxed">
-                  מרצה ומלווה מוסדות חינוך, הנהלות ורשויות מקומיות. מביא איתו ניסיון עשיר, פרקטי ונגיש בשטח בליווי צוותי חינוך ופיתוח פתרונות מותאמים אישית (כולל מענה ייעודי לחינוך מיוחד, כיתות שילוב ותל&quot;א), תוך הבנה עמוקה של צרכי מנהלים ומורים בעבודת השטח היומיומית. כל הכלים בתוכנית נבנים ברוח עקרונות <strong>UED (עיצוב מעצים משתמש – מכון UED)</strong>: טכנולוגיה שקטה שעומדת ברקע ומחזירה לצוותי החינוך את הזמן, הסמכות והנוכחות האנושית בכיתה.
+                  מרצה ומלווה מוסדות חינוך, הנהלות ורשויות מקומיות. מביא איתו ניסיון עשיר, פרקטי ונגיש בשטח בליווי צוותי חינוך ופיתוח פתרונות מותאמים אישית (כולל מענה ייעודי לחינוך מיוחד, כיתות שילוב ותל&quot;א), תוך הבנה עמוקה של צרכי מנהלים ומורים בעבודת השטח היומיומית. כל הכלים נבנים מתוך גישה פשוטה: טכנולוגיה שקטה שעובדת ברקע ומחזירה לצוותי החינוך את הזמן, השקט והנוכחות האנושית בכיתה.
                 </p>
 
                 {/* Direct Action badged communication list */}
@@ -1708,14 +1658,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
               <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50 flex flex-col" id="floating_chat_messages">
                 {chatMessages.map((msg, index) => {
                   const isUser = msg.role === "user";
-                  const openContactWithTrack = (trackName?: string) => {
-    if (trackName) {
-      setFormData((prev) => ({ ...prev, track: trackName }));
-    }
-    setIsContactOpen(true);
-  };
-
-  return (
+                  return (
                     <div 
                       key={index}
                       className={`flex ${isUser ? "justify-end" : "justify-start"} items-start gap-2`}
@@ -1790,7 +1733,7 @@ const handleFormSubmit = async (e: React.FormEvent) => {
         </AnimatePresence>
 
         {/* Floating Bubble Button Group - Bot at extreme right, hint to its left */}
-        <div className="flex flex-row-reverse items-center justify-end gap-3">
+        <div className="flex flex-row items-center justify-start gap-3">
           <button
             onClick={() => setIsChatFloatingOpen(!isChatFloatingOpen)}
             className="w-14 h-14 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-indigo-700 hover:from-blue-700 hover:via-indigo-700 hover:to-indigo-800 text-white shadow-2xl hover:shadow-indigo-300 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer flex items-center justify-center relative group border-0 outline-none shrink-0"
